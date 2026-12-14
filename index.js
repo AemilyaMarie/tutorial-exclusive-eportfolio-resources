@@ -1,6 +1,3 @@
-template_eh5vxsn
-service_lvus192
-kOZ9aeh1LV6-Pyv9W
 let isModalOpen = false;
 let contrastToggle = false;
 const scaleFactor = 1 / 20;
@@ -33,12 +30,15 @@ function contact(event) {
   const loading = document.querySelector(".modal__overlay--loading");
   const success = document.querySelector(".modal__overlay--success");
   loading.classList += " modal__overlay--visible";
+  setTimeout(() => {
+    console.log("it word 1");
+  }, 1000);
   emailjs
     .sendForm(
-      "service_80ih0if",
-      "template_d9refyl",
+      "service_lvus192",
+      "template_eh5vxsn",
       event.target,
-      "user_K1PoFs8pB2YVWStDxrUls"
+      "kOZ9aeh1LV6-Pyv9W"
     )
     .then(() => {
       loading.classList.remove("modal__overlay--visible");
@@ -47,7 +47,7 @@ function contact(event) {
     .catch(() => {
       loading.classList.remove("modal__overlay--visible");
       alert(
-        "The email service is temporarily unavailable. Please contact me directly on email@email.com"
+        "The email service is temporarily unavailable. Please contact me directly on aemilyamarie@yahoo.com"
       );
     });
 }
@@ -60,3 +60,4 @@ function toggleModal() {
   isModalOpen = true;
   document.body.classList += " modal--open";
 }
+
